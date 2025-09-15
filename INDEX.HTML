@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agendamento | Clínica Odontológica</title>
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+    body{
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(135deg,#4facfe 0%,#00f2fe 100%);
+        padding:20px;
+    }
+    .wrapper{
+        background:rgba(255,255,255,0.15);
+        border-radius:20px;
+        padding:40px 30px;
+        width:100%;
+        max-width:420px;
+        backdrop-filter:blur(12px);
+        box-shadow:0 8px 30px rgba(0,0,0,0.2);
+        color:white;
+    }
+    h1{
+        text-align:center;
+        margin-bottom:10px;
+        font-size:1.9em;
+        letter-spacing:0.5px;
+    }
+    p.sub{
+        text-align:center;
+        font-size:0.95em;
+        opacity:0.85;
+        margin-bottom:28px;
+    }
+    label{
+        display:block;
+        margin-bottom:6px;
+        font-weight:600;
+        font-size:14px;
+    }
+    input,select,textarea{
+        width:100%;
+        padding:12px 14px;
+        margin-bottom:20px;
+        border:none;
+        border-radius:12px;
+        font-size:15px;
+        outline:none;
+        color:#333;
+    }
+    input:focus,select:focus,textarea:focus{
+        box-shadow:0 0 0 2px rgba(79,172,254,0.5);
+    }
+    button{
+        width:100%;
+        padding:16px;
+        border:none;
+        border-radius:14px;
+        background:linear-gradient(135deg,#43e97b,#38f9d7);
+        color:#fff;
+        font-weight:700;
+        font-size:18px;
+        letter-spacing:0.5px;
+        cursor:pointer;
+        transition:.3s;
+    }
+    button:hover{
+        transform:translateY(-2px);
+        box-shadow:0 8px 18px rgba(0,0,0,0.25);
+    }
+    footer{
+        text-align:center;
+        margin-top:18px;
+        font-size:12px;
+        color:white;
+        opacity:0.8;
+    }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+    <h1>Agende sua Consulta</h1>
+    <p class="sub">Preencha os dados para enviar seu agendamento via WhatsApp.</p>
+
+    <form id="form">
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" placeholder="Seu nome completo" required>
+
+        <label for="telefone">Telefone</label>
+        <input type="tel" id="telefone" placeholder="(XX) XXXXX-XXXX" required>
+
+        <label for="servico">Serviço</label>
+        <select id="servico" required>
+            <option value="">Selecione</option>
+            <option>Consulta</option>
+            <option>Limpeza</option>
+            <option>Restauração</option>
+            <option>Clareamento</option>
+            <option>Canal</option>
+            <option>Manutenção</option>
+        </select>
+
+        <label for="data">Data</label>
+        <input type="date" id="data" required>
+
+        <label for="hora">Horário</label>
+        <input type="time" id="hora" required>
+
+        <label for="obs">Observações</label>
+        <textarea id="obs" rows="3" placeholder="Informações adicionais"></textarea>
+
+        <button type="submit">Agendar</button>
+    </form>
+
+    <footer>© 2025 Clínica Odontológica</footer>
+</div>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const nome = encodeURIComponent(document.getElementById("nome").value.trim());
+    const telefone = encodeURIComponent(document.getElementById("telefone").value.trim());
+    const servico = encodeURIComponent(document.getElementById("servico").value);
+    const data = encodeURIComponent(document.getElementById("data").value);
+    const hora = encodeURIComponent(document.getElementById("hora").value);
+    const obs = encodeURIComponent(document.getElementById("obs").value.trim());
+
+    const texto =
+        "🦷 *Agendamento Clínica Odontológica* %0A" +
+        "*Nome:* " + nome + "%0A" +
+        "*Telefone:* " + telefone + "%0A" +
+        "*Serviço:* " + servico + "%0A" +
+        "*Data:* " + data + "%0A" +
+        "*Horário:* " + hora + "%0A" +
+        (obs ? "*Observações:* " + obs : "");
+
+    // Número com DDI Brasil (55) + DDD 75 + telefone
+    const numero = "5575983347724";
+    const link = "https://wa.me/" + numero + "?text=" + texto;
+
+    window.open(link, "_blank");
+});
+</script>
+
+</body>
+</html>
+
+
+
+
